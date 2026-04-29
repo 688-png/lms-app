@@ -78,6 +78,7 @@ type Theme = {
   shadow: string;
 };
 
+export default function Dashboard() {
   // Image sources for demonstration
   const backendImg = courseData[0].image;
   const mainSiteImg = courseData[1].image;
