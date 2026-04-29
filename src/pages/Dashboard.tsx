@@ -78,7 +78,10 @@ type Theme = {
   shadow: string;
 };
 
-export default function Dashboard() {
+  // Image sources for demonstration
+  const backendImg = courseData[0].image;
+  const mainSiteImg = courseData[1].image;
+  const extraImg = courseData[2].image;
   const { enrolledCourses } = useProgress();
   
   const theme: Theme = {
@@ -104,14 +107,32 @@ export default function Dashboard() {
   ];
 
   return (
-    <div style={{ ...pageStyle, background: theme.bg, color: theme.text }}>
+            {/* HERO BANNER WITH MAIN SITE IMAGE */}
+        <section style={{
+          height: '240px',
+          backgroundImage: `url(${mainSiteImg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          borderRadius: '16px',
+          marginBottom: '32px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: '#fff',
+          textShadow: '0 2px 4px rgba(0,0,0,0.6)',
+          fontSize: '2rem',
+          fontWeight: 900,
+        }}>
+          AI Learning Dashboard
+        </section>
       {/* GRID BACKGROUND */}
       <div style={{
         position: 'fixed',
         inset: 0,
-        backgroundImage: `radial-gradient(${theme.border} 1px, transparent 1px)`,
+  const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
         backgroundSize: '40px 40px',
-        opacity: dark ? 0.3 : 0.5,
+        opacity: isDark ? 0.3 : 0.5,
         zIndex: 0,
         pointerEvents: 'none'
       }} />
@@ -238,14 +259,15 @@ export default function Dashboard() {
              <h3 style={{ fontWeight: 900, marginBottom: 8 }}>Performance Insights</h3>
              <p style={{ color: theme.muted, fontSize: '0.9rem', lineHeight: 1.6 }}>Track your logic accuracy and architecture efficiency scores across all AI labs.</p>
           </div>
-          <div style={{ ...featureCard, background: theme.panel, border: `1px solid ${theme.border}` }}>
-             <div style={{ color: '#10b981', marginBottom: 16 }}><Zap size={24} /></div>
-             <h3 style={{ fontWeight: 900, marginBottom: 8 }}>Quick Access Scenarios</h3>
-             <p style={{ color: theme.muted, fontSize: '0.9rem', lineHeight: 1.6 }}>Jump straight into high-intensity architecture reviews and bug-squashing challenges.</p>
+          <div style={{ ...featureCard, background: theme.panel, border: `1px solid ${theme.border}`, textAlign: 'center' }}>
+            <img src={backendImg} alt="Backend" style={{ width: '100%', height: '180px', objectFit: 'cover', borderRadius: '12px', marginBottom: '12px' }} />
+            <h3 style={{ fontWeight: 900, marginBottom: 8 }}>Quick Access Scenarios</h3>
+            <p style={{ color: theme.muted, fontSize: '0.9rem', lineHeight: 1.6 }}>Jump straight into high-intensity architecture reviews and bug-squashing challenges.</p>
           </div>
-          <div style={{ ...featureCard, background: theme.panel, border: `1px solid ${theme.border}` }}>
-             <h3 style={{ fontWeight: 900, marginBottom: 8 }}>AI Mentorship</h3>
-             <p style={{ color: theme.muted, fontSize: '0.9rem', lineHeight: 1.6 }}>Schedule a 1-on-1 session with our AI Senior Architect for deep-dive system reviews.</p>
+          <div style={{ ...featureCard, background: theme.panel, border: `1px solid ${theme.border}`, textAlign: 'center' }}>
+            <img src={extraImg} alt="AI Mentorship" style={{ width: '100%', height: '180px', objectFit: 'cover', borderRadius: '12px', marginBottom: '12px' }} />
+            <h3 style={{ fontWeight: 900, marginBottom: 8 }}>AI Mentorship</h3>
+            <p style={{ color: theme.muted, fontSize: '0.9rem', lineHeight: 1.6 }}>Schedule a 1-on-1 session with our AI Senior Architect for deep-dive system reviews.</p>
           </div>
         </section>
       </main>
