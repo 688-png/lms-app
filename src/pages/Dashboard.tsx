@@ -107,31 +107,34 @@ export default function Dashboard() {
     { label: "AI Scenarios", value: "48", color: "#8b5cf6" },
   ];
 
+  const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
   return (
-            {/* HERO BANNER WITH MAIN SITE IMAGE */}
-        <section style={{
-          height: '240px',
-          backgroundImage: `url(${mainSiteImg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          borderRadius: '16px',
-          marginBottom: '32px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: '#fff',
-          textShadow: '0 2px 4px rgba(0,0,0,0.6)',
-          fontSize: '2rem',
-          fontWeight: 900,
-        }}>
-          AI Learning Dashboard
-        </section>
+    <div style={{ ...pageStyle, background: theme.bg, color: theme.text }}>
+      {/* HERO BANNER WITH MAIN SITE IMAGE */}
+      <section style={{
+        height: '240px',
+        backgroundImage: `url(${mainSiteImg})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        borderRadius: '16px',
+        marginBottom: '32px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: '#fff',
+        textShadow: '0 2px 4px rgba(0,0,0,0.6)',
+        fontSize: '2rem',
+        fontWeight: 900,
+      }}>
+        AI Learning Dashboard
+      </section>
+
       {/* GRID BACKGROUND */}
       <div style={{
         position: 'fixed',
         inset: 0,
-  const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-
+        backgroundImage: `radial-gradient(${theme.border} 1px, transparent 1px)`,
         backgroundSize: '40px 40px',
         opacity: isDark ? 0.3 : 0.5,
         zIndex: 0,
