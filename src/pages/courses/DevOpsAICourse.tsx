@@ -12,7 +12,8 @@ import {
   Terminal,
   Cloud,
   Box,
-  Container,
+  History,
+  Zap,
 } from "lucide-react";
 
 type Theme = {
@@ -56,7 +57,7 @@ export default function DevOpsAICourse() {
             chipText: "#059669",
             shadow: "0 10px 30px rgba(0,0,0,0.05)",
             glass: "rgba(0, 0, 0, 0.02)",
-            terminalHeader: "#e2e8f0",
+            terminalHeader: "#0f172a",
           };
 
   const promptText = `Generate a CI/CD pipeline for a Node.js app:
@@ -226,20 +227,27 @@ export default function DevOpsAICourse() {
                <div style={pipelineStyles.line} />
                <div style={pipelineStyles.track}>
                   {pipelineStages.map((stage, idx) => (
-                    <motion.div 
+                    <motion.div
+                      role="button"
+                      tabIndex={0}
                       key={idx}
-                      whileHover={{ scale: 1.05 }}
+                      whileHover={{ scale: 1.05, y: -2 }}
                       onClick={() => setActivePipelineStage(idx)}
                       style={{ 
                         ...pipelineStyles.node, 
-                        background: activePipelineStage === idx ? theme.accent : theme.glass,
+                        background: activePipelineStage === idx ? theme.accent : theme.panelBg,
                         borderColor: activePipelineStage === idx ? theme.accent : theme.panelBorder,
-                        color: activePipelineStage === idx ? 'black' : theme.pageText,
-                        boxShadow: activePipelineStage === idx ? `0 0 30px ${theme.accent}33` : 'none'
+                        color: activePipelineStage === idx ? 'white' : theme.pageText,
+                        boxShadow: activePipelineStage === idx ? `0 0 30px ${theme.accent}33` : 'none',
+                        cursor: 'pointer',
+                        overflow: 'hidden',
+                        position: 'relative'
                       }}
                     >
-                       {activePipelineStage === idx ? null : <img src={stage.img} style={{ width: 40, height: 40, borderRadius: 8, objectFit: 'cover' }} alt={stage.title} />}
-                       <span style={{ fontSize: '0.65rem', fontWeight: 900, marginTop: 12, textTransform: 'uppercase', textAlign: 'center' }}>{stage.title}</span>
+                       <img src={stage.img} style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: activePipelineStage === idx ? 1 : 0.6 }} alt={stage.title} />
+                       <div style={{ position: 'absolute', inset: 0, background: activePipelineStage === idx ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <span style={{ fontSize: '0.8rem', fontWeight: 950, color: 'white', letterSpacing: '0.05em' }}>{stage.title}</span>
+                       </div>
                        
                        {activePipelineStage === idx && (
                          <motion.div 
@@ -277,7 +285,7 @@ export default function DevOpsAICourse() {
             <div style={layoutStyles.gridSmall}>
                <ToolItem theme={theme} icon={<Github size={20} />} name="GitHub Actions AI" desc="Generate multi-stage workflows." link="https://github.com/features/actions" />
                <ToolItem theme={theme} icon={<Box size={20} />} name="Terraform AI" desc="IaC synthesis and cost guards." link="https://terraform.io" />
-               <ToolItem theme={theme} icon={<Container size={20} />} name="Docker AI" desc="Optimizing container manifests." link="https://docker.com" />
+               <ToolItem theme={theme} icon={<Box size={20} />} name="Docker AI" desc="Optimizing container manifests." link="https://docker.com" />
                <ToolItem theme={theme} icon={<History size={20} />} name="Kubernetes AI" desc="Predictive cluster orchestration." link="https://kubernetes.io" />
                <ToolItem theme={theme} icon={<Cloud size={20} />} name="AWS Copilot" desc="Intelligent AWS cloud delivery." link="https://aws.amazon.com/copilot/" />
                <ToolItem theme={theme} icon={<Activity size={20} />} name="Datadog AI" desc="Synthetic monitoring and alerts." link="https://datadoghq.com" />

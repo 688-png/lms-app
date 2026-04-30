@@ -10,6 +10,11 @@ import {
   ExternalLink,
   Server,
   Box,
+  Code,
+  Search,
+  RefreshCcw,
+  Terminal,
+  Zap,
 } from "lucide-react";
 
 type Theme = {
@@ -240,7 +245,9 @@ export default function BackendAICourse() {
                <div style={archStyles.flow}>
                   {archNodes.map((node, idx) => (
                     <div key={idx} style={{ display: 'flex', alignItems: 'center' }}>
-                       <motion.button
+                       <motion.div
+                         role="button"
+                         tabIndex={0}
                          whileHover={{ scale: 1.05, y: -2 }}
                          onClick={() => setActiveArchNode(idx)}
                          style={{ 
@@ -256,7 +263,7 @@ export default function BackendAICourse() {
                           <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.4)', color: 'white', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 8 }}>
                              <span style={{ fontSize: '0.7rem', fontWeight: 950, textAlign: 'center' }}>{node.title}</span>
                           </div>
-                       </motion.button>
+                       </motion.div>
                        {idx < archNodes.length - 1 && (
   <div style={{ padding: '0 12px', opacity: 0.2 }}>
      <ArrowRight size={16} />
@@ -296,7 +303,7 @@ export default function BackendAICourse() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
                <ToolItem theme={theme} icon={<Github size={20} />} name="GitHub Copilot" desc="Intelligent logic synthesis." link="https://github.com/features/copilot" />
                <ToolItem theme={theme} icon={<Box size={20} />} name="ChatGPT API" desc="Reasoning over complex systems." link="https://platform.openai.com" />
-               <ToolItem theme={theme} icon={<Code2 size={20} />} name="Prisma AI" desc="Schema and ORM automation." link="https://prisma.io" />
+               <ToolItem theme={theme} icon={<Code size={20} />} name="Prisma AI" desc="Schema and ORM automation." link="https://prisma.io" />
                <ToolItem theme={theme} icon={<Search size={20} />} name="Postman AI" desc="Automated API testing." link="https://postman.com" />
                <ToolItem theme={theme} icon={<RefreshCcw size={20} />} name="Supabase AI" desc="Cloud backend automation." link="https://supabase.com" />
             </div>
