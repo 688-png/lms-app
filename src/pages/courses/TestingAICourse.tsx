@@ -100,7 +100,7 @@ export default function TestingAICourse() {
           inset: 0,
           backgroundImage: `radial-gradient(${theme.panelBorder} 1px, transparent 1px)`,
           backgroundSize: "40px 40px",
-          opacity: dark ? 0.3 : 0.5,
+          opacity: 0.4,
           zIndex: 0,
           pointerEvents: "none",
         }}

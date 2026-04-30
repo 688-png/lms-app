@@ -84,7 +84,7 @@ export default function BackendAICourse() {
         inset: 0,
         backgroundImage: `radial-gradient(${theme.panelBorder} 1px, transparent 1px)`,
         backgroundSize: '40px 40px',
-        opacity: dark ? 0.2 : 0.4,
+        opacity: 0.3,
         zIndex: 0,
         pointerEvents: 'none'
       }} />

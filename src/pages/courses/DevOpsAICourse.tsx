@@ -92,7 +92,7 @@ export default function DevOpsAICourse() {
         inset: 0,
         backgroundImage: `linear-gradient(${theme.panelBorder} 1px, transparent 1px), linear-gradient(90deg, ${theme.panelBorder} 1px, transparent 1px)`,
         backgroundSize: '60px 60px',
-        opacity: dark ? 0.3 : 0.5,
+        opacity: 0.4,
         zIndex: 0,
         pointerEvents: 'none'
       }} />
