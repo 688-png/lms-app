@@ -34,7 +34,7 @@ const courseData: Course[] = [
     title: "Backend AI API Generation",
     description: "Generate scalable APIs and backend systems with AI.",
     link: "/courses/backend-api-ai",
-    image: "https://images.unsplash.com/photo-1623289098608-21894d033821?auto=format&fit=crop&w=400&h=200&q=80",
+    image: "/images/backend-robot-hands.jpg",
     color: "#10b981",
     category: "Architecture"
   },
@@ -81,7 +81,7 @@ type Theme = {
 export default function Dashboard() {
   // Image sources for demonstration
   const backendImg = courseData[0].image;
-  const mainSiteImg = courseData[1].image;
+  const mainSiteImg = "/images/main-site-ai-hand.jpg";
   const extraImg = courseData[2].image;
   const { enrolledCourses } = useProgress();
   

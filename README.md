@@ -1,46 +1,169 @@
-Table of Contents
-Project Overview
-Package Configuration
-Source Directory (src/)
-Entry Point (
-main.tsx
-)
-Global Styles (
-index.css
-,
-App.css
-)
-App Component (
-App.tsx
-)
-Routing (
-routes/
-)
-Pages
-Context Providers
-Feature Components
-Utilities & Mock Data
-Design & Styling Approach
-State Management & Business Logic
-Potential Improvements
-Summary
-1. Project Overview
-The repository is a React + TypeScript single‑page application bootstrapped with Vite. It implements a learning‑management‑system (LMS) UI that showcases AI‑enhanced learning tracks. The codebase emphasises modern UI patterns:
+# AI LMS - Learning Management System
 
-Glass‑morphism / blur effects
-Dynamic theming via a Theme object per page
-Micro‑animations using motion (Framer Motion)
-Tailwind CSS (configured but most styling is written inline as JS objects for quick prototyping).
-2. Package Configuration (package.json)
-React 19, React‑Router‑DOM 6, TailwindCSS 4, Framer Motion (via motion), Lucide‑React for icons.
-Scripts: dev, build, lint, preview – standard Vite workflow.
-Dependencies include a Firebase stub (not yet utilised) and lucide‑react icons.
-3.1 Entry Point – src/main.tsx
-tsx
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
-import App from "./App";
+A modern React + TypeScript LMS showcasing AI-enhanced learning tracks. Features glass-morphism UI, mock authentication, progress tracking, and smooth animations.
+
+![React](https://img.shields.io/badge/React-19-blue?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite)
+![Tailwind](https://img.shields.io/badge/Tailwind-4-38B2AC?logo=tailwind-css)
+
+---
+
+## Quick Start
+
+```bash
+# Clone the repository
+git clone https://github.com/your-username/lms-app.git
+cd lms-app
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+```
+
+Open `http://localhost:3000` in your browser.
+
+---
+
+## Prerequisites
+
+- **Node.js** v20+ 
+- **npm** v9+
+
+---
+
+## Available Scripts
+
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start development server (port 3000) |
+| `npm run build` | Create production build |
+| `npm run preview` | Preview production build locally |
+| `npm run lint` | Run ESLint |
+
+---
+
+## Project Structure
+
+```
+lms-app/
+├── public/                 # Static assets
+│   └── images/            # Course images
+├── src/
+│   ├── components/        # Reusable UI components
+│   │   ├── layout/        # Sidebar, navigation
+│   │   └── ProtectedRoute.tsx
+│   ├── context/           # Global state (Auth, Progress)
+│   ├── pages/             # Route pages
+│   │   ├── courses/       # Course detail pages
+│   │   ├── Dashboard.tsx
+│   │   ├── Home.tsx
+│   │   ├── Login.tsx
+│   │   └── Register.tsx
+│   ├── routes/            # Route definitions
+│   ├── App.tsx            # Root component
+│   └── main.tsx           # Entry point
+├── index.html
+├── package.json
+└── vite.config.ts
+```
+
+---
+
+## Features
+
+- **Mock Authentication** - Login/Register with localStorage persistence
+- **Course Enrollment** - Enroll/unenroll from AI learning tracks
+- **Progress Tracking** - Track lesson completion per course
+- **Protected Routes** - Dashboard requires authentication
+- **Modern UI** - Glass-morphism, gradients, Framer Motion animations
+- **Responsive Design** - Works on desktop and mobile
+
+---
+
+## Tech Stack
+
+- **Framework:** React 19 with TypeScript
+- **Build Tool:** Vite 6
+- **Routing:** React Router DOM v6
+- **Styling:** Tailwind CSS 4 + inline theme objects
+- **Animations:** Framer Motion (`motion`)
+- **Icons:** Lucide React
+- **State:** React Context API + localStorage
+
+---
+
+## Adding Course Images
+
+Place your images in `public/images/`:
+
+```
+public/images/
+├── backend-robot-hands.jpg   # Backend AI course
+├── main-site-ai-hand.jpg     # Dashboard hero
+└── ...
+```
+
+Update references in:
+- `src/pages/Dashboard.tsx` - Course cards & hero
+- `src/pages/courses/*.tsx` - Individual course pages
+
+---
+
+## Authentication Flow
+
+1. User logs in via `Login.tsx`
+2. `AuthContext` stores user in `localStorage` (key: `lms_user_session`)
+3. `ProtectedRoute` checks for user on protected pages
+4. `ProgressContext` loads user-specific progress from `localStorage`
+
+**Note:** This is mock authentication for demo purposes. No backend required.
+
+---
+
+## Customization
+
+### Change Theme Colors
+
+Each page defines a `theme` object. Edit the color values:
+
+```tsx
+const theme = {
+  pageBg: "#f8fafc",      // Background color
+  accent: "#2563eb",      // Primary accent
+  accent2: "#7c3aed",     // Secondary accent
+  // ...
+};
+```
+
+### Add New Courses
+
+1. Add course data to `src/pages/Dashboard.tsx` (`courseData` array)
+2. Create course page in `src/pages/courses/NewCourse.tsx`
+3. Add route in `src/routes/index.tsx`
+4. Add sidebar link in `src/components/layout/SidebarLayout.tsx`
+
+---
+
+## Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| Blank page on course load | Check browser console for errors; verify images exist in `public/images/` |
+| Changes not reflecting | Restart dev server: `Ctrl+C` then `npm run dev` |
+| Port 3000 in use | Kill process or change port in `vite.config.ts` |
+
+---
+
+## License
+
+MIT License - feel free to use and modify.
+
+---
+
+Built with ⚡ Vite & React
 import "./index.css";
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
@@ -51,9 +174,12 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
 );
 Sets up React strict mode and routing context.
 Imports global CSS.
+
 3.2 Global Styles (index.css, App.css)
 index.css imports Tailwind base, components, utilities and defines a custom font family ('Inter').
 App.css contains component‑specific CSS (e.g., background gradients, scrollbar styling). The project uses a mix of Tailwind utility classes and inline style objects.
+
+
 3.3 src/App.tsx
 tsx
 export default function App() {
@@ -67,12 +193,16 @@ export default function App() {
 }
 Minimal wrapper that delegates routing to the routes folder.
 Provides a gradient background for the whole app.
+
+
 3.4 Routing (src/routes/)
 Contains a index.tsx that maps paths to page components (Home, Dashboard, Login, Register, Course pages, etc.).
 Uses <ProtectedRoute> for auth‑guarded pages.
 Example:
 tsx
 <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+
+
 3.5 Pages (src/pages/)
 File	Purpose
 Home.tsx	Landing page with hero section, tabs for “Core Concepts/Expert Workflows/Practice Labs”, interactive course cards, and a final CTA. Highly visual, uses a custom Theme object for dynamic colours.
@@ -86,24 +216,32 @@ Define a local Theme (colours, gradients, shadows).
 Compose UI using inline style objects that reference the theme.
 Leverage context hooks (useAuth, useProgress) for state.
 Add motion for entrance/hover effects.
+
+
 3.6 Context Providers (src/context/)
 AuthContext.tsx – Holds mock authentication state in localStorage (lms_user_session). Provides login, loginWithGoogle, register, logout. Simple async‑like API returning Promise<void>.
 ProgressContext.tsx – Manages enrolled courses and per‑course progress. Persists data under lms_progress_<uid> in localStorage. Exposes enroll, unenroll, toggleLesson, etc.
 Both contexts expose a useAuth / useProgress hook for consumer components.
+
 3.7 Feature Components (src/components/)
 ProtectedRoute.tsx – Wrapper ensuring a user is authenticated; redirects to /login if missing.
 Layout.tsx – Layout wrapper providing a consistent navigation bar and optional side navigation.
 CourseViewer.tsx – Shows selected lesson content, navigation between lessons, and a progress bar.
 CourseProgress.tsx – Displays a timeline of completed lessons for a course.
 UI library (src/components/ui/) – Contains reusable button, card, and input components styled via Tailwind/inline objects.
+
 3.8 Utilities & Mock Data (src/mock/)
 Stores fake data for courses, lessons, and user progress used during development. No external API calls.
+
+
 4. Design & Styling Approach
 Dynamic Theme Objects: Each page creates a theme constant containing colour tokens; components read from this object for colours, gradients, shadows, etc.
 Glass‑morphism: Many containers use background: rgba(255,255,255,0.8) combined with backdropFilter: "blur(10px)" to achieve a frosted‑glass look.
 Micro‑animations: Framer Motion (motion.div) for fade‑in, scale, hover lifts, and progress bar animations.
 Responsive Layout: Uses CSS grid / flexbox with auto-fit and minmax to adapt to different viewport widths. No explicit media queries – relies on flexible container sizes.
 Typography: Global font set to Inter via Tailwind config, consistent heading hierarchy across pages.
+
+
 5. State Management & Business Logic
 Local Storage is the sole persistence mechanism for auth and progress.
 React Context provides a lightweight global store—no external state libraries (Redux, Zustand) are used.

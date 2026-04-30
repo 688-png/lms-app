@@ -73,12 +73,12 @@ export default function BackendAICourse() {
   };
 
   const archNodes = [
-    { title: "Frontend", img: "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=100&h=100&q=80", ai: "AI generates type-safe SDKs and API consumption hooks." },
-    { title: "API Layer", img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc4b?auto=format&fit=crop&w=100&h=100&q=80", ai: "AI synthesizes REST/GraphQL endpoints with auth guards." },
-    { title: "Business Logic", img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=100&h=100&q=80", ai: "AI handles complex domain logic and edge-case validation." },
-    { title: "Database", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=100&h=100&q=80", ai: "AI optimizes schemas, indexes, and complex SQL queries." },
-    { title: "Cache", img: "https://images.unsplash.com/photo-1551288049-bbda486c1c90?auto=format&fit=crop&w=100&h=100&q=80", ai: "AI determines optimal cache TTLs and invalidation patterns." },
-    { title: "Ext. Services", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=100&h=100&q=80", ai: "AI automates integration with Stripe, Twilio, and AWS." },
+    { title: "Frontend", img: "/images/backend-robot-hands.jpg", ai: "AI generates type-safe SDKs and API consumption hooks." },
+    { title: "API Layer", img: "/images/backend-robot-hands.jpg", ai: "AI synthesizes REST/GraphQL endpoints with auth guards." },
+    { title: "Business Logic", img: "/images/backend-robot-hands.jpg", ai: "AI handles complex domain logic and edge-case validation." },
+    { title: "Database", img: "/images/backend-robot-hands.jpg", ai: "AI optimizes schemas, indexes, and complex SQL queries." },
+    { title: "Cache", img: "/images/backend-robot-hands.jpg", ai: "AI determines optimal cache TTLs and invalidation patterns." },
+    { title: "Ext. Services", img: "/images/backend-robot-hands.jpg", ai: "AI automates integration with Stripe, Twilio, and AWS." },
   ];
 
   return (
@@ -155,7 +155,7 @@ export default function BackendAICourse() {
   Master Backend Autonomy
 </div>
         <div style={{ width: '100%', height: '300px', borderRadius: '24px', overflow: 'hidden', marginBottom: '32px' }}>
-          <img src="https://images.unsplash.com/photo-1623289098608-21894d033821?auto=format&fit=crop&w=1200&q=80" style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="Hero" />
+          <img src="/images/backend-robot-hands.jpg" style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="Hero" />
         </div>
         <h1 style={heroStyles.title}>
               Backend AI <span style={{ color: theme.accent }}>Engineering</span>
@@ -187,13 +187,13 @@ export default function BackendAICourse() {
               </button>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
               style={{ maxWidth: '900px', margin: '80px auto 0 auto', borderRadius: '32px', overflow: 'hidden', boxShadow: theme.shadow, border: `1px solid ${theme.panelBorder}` }}
             >
-              <img src="https://images.unsplash.com/photo-1623289098608-21894d033821?auto=format&fit=crop&w=1200&q=80" style={{ width: '100%', height: 'auto', display: 'block' }} alt="Backend Infrastructure" />
+              <img src="/images/backend-robot-hands.jpg" style={{ width: '100%', height: 'auto', display: 'block' }} alt="Backend Infrastructure" />
             </motion.div>
           </div>
         </section>
@@ -201,34 +201,34 @@ export default function BackendAICourse() {
         {/* CORE CONCEPTS GRID */}
         <section id="concepts" style={layoutStyles.section}>
           <div style={layoutStyles.grid}>
-             <ConceptCard 
-                theme={theme} 
-                image="https://images.unsplash.com/photo-1558494949-ef010cbdcc4b?auto=format&fit=crop&w=100&h=100&q=80" 
-                title="AI API Generation" 
+             <ConceptCard
+                theme={theme}
+                image="/images/backend-robot-hands.jpg"
+                title="AI API Generation"
                 desc="Generate REST and GraphQL layers with automated validation, documentation, and type-safety."
              />
-             <ConceptCard 
-                theme={theme} 
-                image="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=100&h=100&q=80" 
-                title="Database Synthesis" 
+             <ConceptCard
+                theme={theme}
+                image="/images/backend-robot-hands.jpg"
+                title="Database Synthesis"
                 desc="Design complex relational schemas and NoSQL models from verbal system requirements."
              />
-             <ConceptCard 
-                theme={theme} 
-                image="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=100&h=100&q=80" 
-                title="Auth Systems" 
+             <ConceptCard
+                theme={theme}
+                image="/images/backend-robot-hands.jpg"
+                title="Auth Systems"
                 desc="Implement JWT, OAuth2, and role-based access control (RBAC) patterns with AI-driven security."
              />
-             <ConceptCard 
-                theme={theme} 
-                image="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=100&h=100&q=80" 
-                title="Logic Automation" 
+             <ConceptCard
+                theme={theme}
+                image="/images/backend-robot-hands.jpg"
+                title="Logic Automation"
                 desc="Synthesize Express or FastAPI controllers and complex business logic in seconds."
              />
-             <ConceptCard 
-                theme={theme} 
-                image="https://images.unsplash.com/photo-1551288049-bbda486c1c90?auto=format&fit=crop&w=100&h=100&q=80" 
-                title="AI Optimization" 
+             <ConceptCard
+                theme={theme}
+                image="/images/backend-robot-hands.jpg"
+                title="AI Optimization"
                 desc="Detect N+1 queries, memory leaks, and performance bottlenecks using intelligent code analysis."
              />
           </div>
@@ -449,7 +449,7 @@ function CaseStudyCard({ theme, title, problem, solution, outcome }: { theme: Th
 /* --- STYLES --- */
 
 const pageStyles = {
-  base: { minHeight: "100vh", position: "relative" as const, overflowX: "hidden" as const },
+  base: { minHeight: "100vh", position: "relative" as const, overflowX: "hidden" as const, backgroundColor: "#f8fafc" },
 };
 
 const navStyles = {
