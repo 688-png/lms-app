@@ -101,10 +101,10 @@ export default function Dashboard() {
   }, [enrolledCourses]);
 
   const stats = [
-    { label: "Active Tracks", value: enrolledContent.length, color: "#3b82f6" },
-    { label: "Completion", value: "0%", color: "#10b981" },
-    { label: "Learning Hours", value: "12.5", color: "#f59e0b" },
-    { label: "AI Scenarios", value: "48", color: "#8b5cf6" },
+    { label: "Active Tracks", value: enrolledContent.length, color: "#3b82f6", icon: <LayoutDashboard size={16} /> },
+    { label: "Completion", value: "0%", color: "#10b981", icon: <BarChart3 size={16} /> },
+    { label: "Learning Hours", value: "12.5", color: "#f59e0b", icon: <Zap size={16} /> },
+    { label: "AI Scenarios", value: "48", color: "#8b5cf6", icon: <Library size={16} /> },
   ];
 
   const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
