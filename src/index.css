@@ -1,0 +1,49 @@
+/* =========================
+   GLOBAL DESIGN SYSTEM
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, Arial, sans-serif;
+  color: #111827;
+
+  /* soft SaaS background */
+  background: linear-gradient(
+    135deg,
+    #f8fafc 0%,
+    #eef2ff 50%,
+    #f9fafb 100%
+  );
+
+  min-height: 100vh;
+}
+
+/* smooth container */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* headings */
+h1, h2, h3 {
+  letter-spacing: -0.03em;
+}
+
+/* links */
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* global card effect fallback */
+.card-bg {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(229, 231, 235, 0.7);
+  border-radius: 16px;
+}
